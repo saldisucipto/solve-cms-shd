@@ -1,0 +1,339 @@
+{
+    "schema_version": "1.0",
+    "sections": [
+        {
+            "key": "hero",
+            "type": "hero",
+            "label": "Hero",
+            "enabled_by_default": true,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Build something great",
+                    "max_length": 160,
+                    "required": true
+                },
+                "subheading": {
+                    "type": "textarea",
+                    "label": "Subheading",
+                    "default": "A clean, fast starter theme for Solve CMS SHD.",
+                    "rows": 3,
+                    "max_length": 400
+                },
+                "background_image": {
+                    "type": "image",
+                    "label": "Background image",
+                    "default": ""
+                },
+                "primary_label": {
+                    "type": "text",
+                    "label": "Primary button label",
+                    "default": "Read the blog"
+                },
+                "primary_url": {
+                    "type": "url",
+                    "label": "Primary button URL",
+                    "default": "/blog"
+                }
+            }
+        },
+        {
+            "key": "about",
+            "type": "about",
+            "label": "About",
+            "enabled_by_default": true,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "About us"
+                },
+                "body": {
+                    "type": "textarea",
+                    "label": "Body",
+                    "default": "",
+                    "rows": 4
+                },
+                "image": {
+                    "type": "image",
+                    "label": "Image",
+                    "default": ""
+                }
+            }
+        },
+        {
+            "key": "services",
+            "type": "services",
+            "label": "Services",
+            "enabled_by_default": true,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Services"
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Service items",
+                    "max_items": 12,
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "default": "",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description",
+                            "default": "",
+                            "rows": 3
+                        },
+                        "icon": {
+                            "type": "text",
+                            "label": "Icon class",
+                            "default": ""
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "key": "features",
+            "type": "features",
+            "label": "Features",
+            "enabled_by_default": true,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Features"
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Feature items",
+                    "max_items": 12,
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "default": ""
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description",
+                            "default": "",
+                            "rows": 2
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "key": "statistics",
+            "type": "statistics",
+            "label": "Statistics",
+            "enabled_by_default": false,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "By the numbers"
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Statistics",
+                    "max_items": 8,
+                    "fields": {
+                        "value": {
+                            "type": "number",
+                            "label": "Value",
+                            "default": 0,
+                            "min": 0
+                        },
+                        "label": {
+                            "type": "text",
+                            "label": "Label",
+                            "default": ""
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "key": "testimonials",
+            "type": "testimonials",
+            "label": "Testimonials",
+            "enabled_by_default": false,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "What people say"
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Testimonials",
+                    "max_items": 12,
+                    "fields": {
+                        "quote": {
+                            "type": "textarea",
+                            "label": "Quote",
+                            "default": "",
+                            "rows": 3
+                        },
+                        "author": {
+                            "type": "text",
+                            "label": "Author",
+                            "default": ""
+                        },
+                        "role": {
+                            "type": "text",
+                            "label": "Role",
+                            "default": ""
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "key": "portfolio",
+            "type": "portfolio",
+            "label": "Portfolio",
+            "enabled_by_default": false,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Selected work"
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Portfolio items",
+                    "max_items": 12,
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "default": ""
+                        },
+                        "image": {
+                            "type": "image",
+                            "label": "Image",
+                            "default": ""
+                        },
+                        "url": {
+                            "type": "url",
+                            "label": "URL",
+                            "default": ""
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "key": "faq",
+            "type": "faq",
+            "label": "FAQ",
+            "enabled_by_default": false,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Frequently asked questions"
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Questions",
+                    "max_items": 20,
+                    "fields": {
+                        "question": {
+                            "type": "text",
+                            "label": "Question",
+                            "default": ""
+                        },
+                        "answer": {
+                            "type": "textarea",
+                            "label": "Answer",
+                            "default": "",
+                            "rows": 3
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "key": "cta",
+            "type": "cta",
+            "label": "Call to action",
+            "enabled_by_default": true,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Ready to get started?"
+                },
+                "body": {
+                    "type": "textarea",
+                    "label": "Body",
+                    "default": "",
+                    "rows": 2
+                },
+                "button_label": {
+                    "type": "text",
+                    "label": "Button label",
+                    "default": "Contact us"
+                },
+                "button_url": {
+                    "type": "url",
+                    "label": "Button URL",
+                    "default": "/contact"
+                },
+                "style": {
+                    "type": "select",
+                    "label": "Style",
+                    "default": "primary",
+                    "options": {
+                        "primary": "Primary",
+                        "secondary": "Secondary"
+                    }
+                }
+            }
+        },
+        {
+            "key": "contact",
+            "type": "contact",
+            "label": "Contact",
+            "enabled_by_default": true,
+            "fields": {
+                "heading": {
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Get in touch"
+                },
+                "intro": {
+                    "type": "textarea",
+                    "label": "Intro",
+                    "default": "",
+                    "rows": 3
+                },
+                "email": {
+                    "type": "email",
+                    "label": "Email",
+                    "default": "hello@example.com"
+                },
+                "phone": {
+                    "type": "text",
+                    "label": "Phone",
+                    "default": ""
+                },
+                "show_form": {
+                    "type": "boolean",
+                    "label": "Show contact form",
+                    "default": true
+                }
+            }
+        }
+    ]
+}

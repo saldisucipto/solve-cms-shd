@@ -1,0 +1,145 @@
+{
+    "schema_version": "1.0",
+    "groups": {
+        "branding": {
+            "label": "Branding",
+            "description": "Site identity shown in the header, footer, and browser tab.",
+            "fields": {
+                "site_title": {
+                    "type": "text",
+                    "label": "Site title",
+                    "default": "Solve CMS SHD",
+                    "max_length": 120
+                },
+                "tagline": {
+                    "type": "textarea",
+                    "label": "Tagline",
+                    "default": "A lightweight modular monolith CMS.",
+                    "rows": 3,
+                    "max_length": 300
+                },
+                "logo": {
+                    "type": "image",
+                    "label": "Logo",
+                    "default": ""
+                },
+                "favicon": {
+                    "type": "image",
+                    "label": "Favicon",
+                    "default": ""
+                }
+            }
+        },
+        "colors": {
+            "label": "Colors",
+            "description": "Theme color palette.",
+            "fields": {
+                "primary": {
+                    "type": "color",
+                    "label": "Primary color",
+                    "default": "#111111"
+                },
+                "accent": {
+                    "type": "color",
+                    "label": "Accent color",
+                    "default": "#4f46e5"
+                },
+                "background": {
+                    "type": "color",
+                    "label": "Background color",
+                    "default": "#ffffff"
+                },
+                "text": {
+                    "type": "color",
+                    "label": "Text color",
+                    "default": "#171717"
+                }
+            }
+        },
+        "layout": {
+            "label": "Layout",
+            "description": "General layout and listing behavior.",
+            "fields": {
+                "container_width": {
+                    "type": "select",
+                    "label": "Container width",
+                    "default": "standard",
+                    "options": {
+                        "narrow": "Narrow",
+                        "standard": "Standard",
+                        "wide": "Wide"
+                    }
+                },
+                "show_sidebar": {
+                    "type": "boolean",
+                    "label": "Show sidebar",
+                    "default": false
+                },
+                "posts_per_page": {
+                    "type": "number",
+                    "label": "Posts per page",
+                    "default": 10,
+                    "min": 1,
+                    "max": 24
+                }
+            }
+        },
+        "contact": {
+            "label": "Contact",
+            "fields": {
+                "email": {
+                    "type": "email",
+                    "label": "Email address",
+                    "default": "hello@example.com"
+                },
+                "phone": {
+                    "type": "text",
+                    "label": "Phone number",
+                    "default": ""
+                },
+                "contact_url": {
+                    "type": "url",
+                    "label": "Contact page URL",
+                    "default": "/contact"
+                }
+            }
+        },
+        "social": {
+            "label": "Social links",
+            "fields": {
+                "links": {
+                    "type": "repeater",
+                    "label": "Social links",
+                    "max_items": 8,
+                    "fields": {
+                        "label": {
+                            "type": "text",
+                            "label": "Label",
+                            "default": "",
+                            "max_length": 60,
+                            "required": true
+                        },
+                        "url": {
+                            "type": "url",
+                            "label": "URL",
+                            "default": "",
+                            "required": true
+                        },
+                        "icon": {
+                            "type": "select",
+                            "label": "Icon",
+                            "default": "link",
+                            "options": {
+                                "link": "Link",
+                                "facebook": "Facebook",
+                                "instagram": "Instagram",
+                                "x": "X",
+                                "youtube": "YouTube"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
