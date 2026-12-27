@@ -24,6 +24,7 @@ class CategoryController extends Controller
 
         return view($this->themes->view('categories.show'), [
             'category' => $category,
+            'seoSubject' => $category,
             'posts' => $posts,
             'seo' => [
                 'title' => $category->name,

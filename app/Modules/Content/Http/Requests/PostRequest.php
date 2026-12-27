@@ -3,11 +3,14 @@
 namespace App\Modules\Content\Http\Requests;
 
 use App\Modules\Content\Models\Post;
+use App\Modules\SEO\Http\Requests\Concerns\ValidatesSeoInput;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class PostRequest extends FormRequest
 {
+    use ValidatesSeoInput;
+
     public function authorize(): bool
     {
         $user = $this->user();
@@ -55,6 +58,7 @@ class PostRequest extends FormRequest
             'published_at' => ['nullable', 'date', 'required_if:status,'.Post::STATUS_SCHEDULED],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
+            ...$this->seoRules(),
         ];
     }
 

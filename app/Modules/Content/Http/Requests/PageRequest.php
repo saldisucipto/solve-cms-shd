@@ -3,6 +3,7 @@
 namespace App\Modules\Content\Http\Requests;
 
 use App\Modules\Content\Models\Page;
+use App\Modules\SEO\Http\Requests\Concerns\ValidatesSeoInput;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -10,6 +11,8 @@ use Illuminate\Validation\Validator;
 
 class PageRequest extends FormRequest
 {
+    use ValidatesSeoInput;
+
     public function authorize(): bool
     {
         $user = $this->user();
@@ -44,6 +47,7 @@ class PageRequest extends FormRequest
             'template' => ['nullable', 'string', Rule::in(Page::TEMPLATES)],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
+            ...$this->seoRules(),
         ];
     }
 

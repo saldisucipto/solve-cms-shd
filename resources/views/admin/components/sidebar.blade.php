@@ -13,6 +13,7 @@
         'Structure' => [
             ['label' => 'Menus', 'route' => 'admin.menus.index', 'pattern' => 'admin.menus.*', 'ability' => 'navigation.view', 'icon' => 'fa-solid fa-bars'],
             ['label' => 'Settings', 'route' => 'admin.settings.edit', 'pattern' => 'admin.settings.*', 'ability' => 'settings.view', 'icon' => 'fa-solid fa-gear'],
+            ['label' => 'SEO', 'route' => 'admin.seo.settings', 'pattern' => 'admin.seo.*', 'ability' => 'seo.view', 'icon' => 'fa-solid fa-magnifying-glass-chart'],
         ],
         'Appearance' => [
             ['label' => 'Themes', 'route' => 'admin.themes.index', 'pattern' => 'admin.themes.*', 'ability' => 'themes.view', 'icon' => 'fa-solid fa-palette'],

@@ -24,7 +24,10 @@
                 @method('PUT')
 
                 <x-admin::input name="name" label="Name" :value="$media->name" required />
+                <x-admin::input name="title" label="Image title" :value="$media->title" />
                 <x-admin::input name="alt_text" label="Alt text" :value="$media->alt_text" />
+                <x-admin::input name="caption" label="Caption" :value="$media->caption" />
+                <x-admin::textarea name="description" label="Description" :value="$media->description" rows="3" />
 
                 <div class="flex items-center gap-3">
                     <x-admin::button>

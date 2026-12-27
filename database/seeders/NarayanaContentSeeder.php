@@ -16,52 +16,15 @@ class NarayanaContentSeeder extends Seeder
 {
     public function run(): void
     {
-        $author = User::query()->where('email', config('cms.admin.email'))->first()
-            ?? User::query()->first();
+        $author = User::query()->where('email', config('cms.admin.email'))->first() ?? User::query()->first();
 
         $pages = [
-            [
-                'title' => 'About Us',
-                'slug' => 'about',
-                'content' => 'Narayana Consulting adalah perusahaan konsultan pajak yang berdiri pada tahun 2022 dan berfokus pada kebutuhan bisnis serta perusahaan.',
-                'meta_title' => 'About Us',
-                'meta_description' => 'Kenali Narayana Consulting, perusahaan konsultan pajak yang berdiri sejak 2022 untuk kebutuhan bisnis dan perusahaan.',
-            ],
-            [
-                'title' => 'Services',
-                'slug' => 'services',
-                'content' => 'Layanan konsultasi dan pendampingan perpajakan Narayana Consulting.',
-                'meta_title' => 'Services',
-                'meta_description' => 'Layanan tax compliance, tax advisory, tax review, tax dispute assistance, tax planning, dan business advisory.',
-            ],
-            [
-                'title' => 'Industries',
-                'slug' => 'industries',
-                'content' => 'Pendampingan perpajakan untuk berbagai sektor usaha.',
-                'meta_title' => 'Industries',
-                'meta_description' => 'Dukungan perpajakan untuk sektor manufaktur, perdagangan, jasa profesional, teknologi, konstruksi, dan sektor lainnya.',
-            ],
-            [
-                'title' => 'Contact Us',
-                'slug' => 'contact',
-                'content' => 'Hubungi Narayana Consulting untuk mendiskusikan kebutuhan perpajakan bisnis Anda.',
-                'meta_title' => 'Contact Us',
-                'meta_description' => 'Sampaikan kebutuhan perpajakan bisnis Anda kepada Narayana Consulting melalui formulir konsultasi.',
-            ],
-            [
-                'title' => 'Privacy Policy',
-                'slug' => 'privacy-policy',
-                'content' => "Halaman ini disiapkan sebagai kerangka awal kebijakan privasi.\n\nKebijakan privasi resmi belum tersedia dan perlu ditinjau sebelum dipublikasikan sebagai pernyataan hukum.",
-                'meta_title' => 'Privacy Policy',
-                'meta_description' => 'Kerangka awal kebijakan privasi Narayana Consulting.',
-            ],
-            [
-                'title' => 'Terms & Conditions',
-                'slug' => 'terms-conditions',
-                'content' => "Halaman ini disiapkan sebagai kerangka awal syarat dan ketentuan.\n\nSyarat dan ketentuan resmi belum tersedia dan perlu ditinjau sebelum dipublikasikan sebagai pernyataan hukum.",
-                'meta_title' => 'Terms & Conditions',
-                'meta_description' => 'Kerangka awal syarat dan ketentuan Narayana Consulting.',
-            ],
+            ['title' => 'About Us', 'slug' => 'about', 'content' => 'Narayana Consulting adalah perusahaan konsultan pajak yang berdiri pada tahun 2022 dan berfokus pada kebutuhan bisnis serta perusahaan.', 'meta_title' => 'About Us', 'meta_description' => 'Kenali Narayana Consulting, perusahaan konsultan pajak yang berdiri sejak 2022 untuk kebutuhan bisnis dan perusahaan.'],
+            ['title' => 'Services', 'slug' => 'services', 'content' => 'Layanan konsultasi dan pendampingan perpajakan Narayana Consulting.', 'meta_title' => 'Services', 'meta_description' => 'Layanan tax compliance, tax advisory, tax review, tax dispute assistance, tax planning, dan business advisory.'],
+            ['title' => 'Industries', 'slug' => 'industries', 'content' => 'Pendampingan perpajakan untuk berbagai sektor usaha.', 'meta_title' => 'Industries', 'meta_description' => 'Dukungan perpajakan untuk sektor manufaktur, perdagangan, jasa profesional, teknologi, konstruksi, dan sektor lainnya.'],
+            ['title' => 'Contact Us', 'slug' => 'contact', 'content' => 'Hubungi Narayana Consulting untuk mendiskusikan kebutuhan perpajakan bisnis Anda.', 'meta_title' => 'Contact Us', 'meta_description' => 'Sampaikan kebutuhan perpajakan bisnis Anda kepada Narayana Consulting melalui formulir konsultasi.'],
+            ['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'content' => "Halaman ini disiapkan sebagai kerangka awal kebijakan privasi.\n\nKebijakan privasi resmi belum tersedia dan perlu ditinjau sebelum dipublikasikan sebagai pernyataan hukum.", 'meta_title' => 'Privacy Policy', 'meta_description' => 'Kerangka awal kebijakan privasi Narayana Consulting.'],
+            ['title' => 'Terms & Conditions', 'slug' => 'terms-conditions', 'content' => "Halaman ini disiapkan sebagai kerangka awal syarat dan ketentuan.\n\nSyarat dan ketentuan resmi belum tersedia dan perlu ditinjau sebelum dipublikasikan sebagai pernyataan hukum.", 'meta_title' => 'Terms & Conditions', 'meta_description' => 'Kerangka awal syarat dan ketentuan Narayana Consulting.'],
         ];
 
         foreach ($pages as $page) {
@@ -79,22 +42,17 @@ class NarayanaContentSeeder extends Seeder
             );
         }
 
-        $menu = Menu::query()->firstOrCreate(
-            ['slug' => 'main'],
-            ['name' => 'Main Navigation'],
-        );
+        $menu = Menu::query()->firstOrCreate(['slug' => 'main'], ['name' => 'Main Navigation']);
 
         if ($menu->items()->count() === 0) {
-            $items = [
+            foreach ([
                 ['label' => 'Home', 'url' => '/'],
                 ['label' => 'About Us', 'url' => '/about'],
                 ['label' => 'Services', 'url' => '/services'],
                 ['label' => 'Industries', 'url' => '/industries'],
                 ['label' => 'Insights', 'url' => '/blog'],
                 ['label' => 'Contact', 'url' => '/contact'],
-            ];
-
-            foreach ($items as $position => $item) {
+            ] as $position => $item) {
                 $menu->items()->create([
                     'label' => $item['label'],
                     'url' => $item['url'],
@@ -104,22 +62,18 @@ class NarayanaContentSeeder extends Seeder
             }
         }
 
-        $categories = [
+        $categoryIds = [];
+
+        foreach ([
             'tax-compliance' => 'Tax Compliance',
             'tax-advisory' => 'Tax Advisory',
             'tax-planning' => 'Tax Planning',
             'business-advisory' => 'Business Advisory',
-        ];
-
-        $categoryIds = [];
-
-        foreach ($categories as $slug => $name) {
-            $category = Category::query()->updateOrCreate(
+        ] as $slug => $name) {
+            $categoryIds[$slug] = Category::query()->updateOrCreate(
                 ['slug' => $slug],
                 ['name' => $name, 'description' => 'Artikel dan perspektif terkait '.$name.'.'],
-            );
-
-            $categoryIds[$slug] = $category->id;
+            )->id;
         }
 
         $posts = [
@@ -170,8 +124,11 @@ class NarayanaContentSeeder extends Seeder
         $values = [
             'site_name' => 'Narayana Consulting',
             'site_description' => 'Narayana Consulting adalah perusahaan konsultan pajak yang menyediakan layanan konsultasi dan pendampingan perpajakan untuk kebutuhan bisnis dan perusahaan.',
-            'seo_title' => 'Narayana Consulting — Tax Consulting & Business Advisory',
-            'seo_description' => 'Narayana Consulting adalah perusahaan konsultan pajak yang menyediakan layanan konsultasi dan pendampingan perpajakan untuk kebutuhan bisnis dan perusahaan.',
+            'seo_title' => 'Narayana Consulting | Konsultan Pajak & Business Advisory',
+            'seo_home_title' => 'Narayana Consulting | Konsultan Pajak & Business Advisory',
+            'seo_description' => 'Narayana Consulting menyediakan layanan konsultasi perpajakan dan business advisory untuk membantu kebutuhan bisnis dan perusahaan.',
+            'seo_organization_name' => 'Narayana Consulting',
+            'seo_organization_description' => 'Narayana Consulting adalah perusahaan konsultan pajak yang menyediakan layanan konsultasi dan pendampingan perpajakan untuk kebutuhan bisnis dan perusahaan.',
         ];
 
         if (app(ThemeRegistry::class)->find('narayana-consulting') !== null) {

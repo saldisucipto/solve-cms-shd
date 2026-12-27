@@ -85,6 +85,7 @@ class BlogController extends Controller
 
         return view($this->themes->view('posts.show'), [
             'post' => $post,
+            'seoSubject' => $post,
             'related' => $related,
             'seo' => [
                 'title' => $post->meta_title ?: $post->title,

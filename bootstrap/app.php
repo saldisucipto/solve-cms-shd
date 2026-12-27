@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\SecurityHeaders;
+use App\Modules\SEO\Http\Middleware\ResolveSeoRedirects;
 use App\Modules\Themes\Http\Middleware\ResetThemeContext;
 use App\Modules\Users\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Foundation\Application;
@@ -16,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
-        $middleware->web(append: [ResetThemeContext::class]);
+        $middleware->web(append: [ResetThemeContext::class, ResolveSeoRedirects::class]);
 
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->redirectUsersTo('/admin/dashboard');

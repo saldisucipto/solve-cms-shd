@@ -42,5 +42,6 @@ Laravel 13 modular monolith CMS for Apache/LiteSpeed shared hosting. Blade + jQu
 - Phase 4 — Frontend: complete. Theme resolver with `default` fallback, homepage, blog, post detail, category listing, dynamic pages via route fallback, SEO metadata.
 - Phase 5 — Stabilization: complete. Global security headers, custom 404/500 views, singleton `SettingsService`, `posts (status, published_at)` index, hosting contract tests, production checklist.
 - MVP definition of done: met. Next: no further roadmap phases; keep architecture stable.
-- Narayana Consulting theme package: `theme-packages/narayana-consulting/` + `NarayanaContentSeeder` + frontend theme routes (services detail, contact form, sitemap); active locally.
+- Narayana Consulting theme package: `theme-packages/narayana-consulting/` + `NarayanaContentSeeder` + frontend theme routes (services detail, contact form, SEO-owned sitemap); active locally.
+- SEO Engine: CMS core module `app/Modules/SEO/` (metadata, admin panel/analyzer, JSON-LD, sitemap, robots, redirects, settings, media SEO) complete. `public/robots.txt` is dynamic via route; do not recreate static file.
 - Dynamic Theme Management: Phases 1–6 complete (theme engine foundation + theme manager + customization schema engine + customizer UI + draft/preview/publish/runtime helpers + hardening).

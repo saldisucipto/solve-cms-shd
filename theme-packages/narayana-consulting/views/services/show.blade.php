@@ -5,19 +5,6 @@
         $scopeLines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) ($service['scope'] ?? ''))));
         $otherServices = collect($otherServices ?? [])->reject(fn ($item) => ($item['slug'] ?? null) === ($service['slug'] ?? null))->values();
 
-        $serviceSchema = [
-            '@context' => 'https://schema.org',
-            '@type' => 'Service',
-            'name' => $service['title'] ?? $service['slug'],
-            'description' => $service['description'] ?? $service['short_description'] ?? '',
-            'provider' => [
-                '@type' => 'Organization',
-                'name' => theme_setting('branding.site_title', 'Narayana Consulting'),
-                'url' => route('home'),
-            ],
-            'areaServed' => 'Indonesia',
-            'url' => route('theme.service.show', ['slug' => $service['slug']]),
-        ];
     @endphp
 
     @include('theme::partials.page-hero', [
@@ -91,5 +78,4 @@
 
     @include('theme::partials.cta')
 
-    <script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
 @endsection

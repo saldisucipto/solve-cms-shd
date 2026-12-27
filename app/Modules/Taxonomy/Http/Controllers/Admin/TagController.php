@@ -4,6 +4,7 @@ namespace App\Modules\Taxonomy\Http\Controllers\Admin;
 
 use App\Core\Support\Slug;
 use App\Http\Controllers\Controller;
+use App\Modules\SEO\Services\SeoManager;
 use App\Modules\Taxonomy\Http\Requests\TagRequest;
 use App\Modules\Taxonomy\Models\Tag;
 use Illuminate\Http\RedirectResponse;
@@ -34,14 +35,18 @@ class TagController extends Controller
         ]);
     }
 
-    public function store(TagRequest $request): RedirectResponse
+    public function store(TagRequest $request, SeoManager $seo): RedirectResponse
     {
         $data = $request->validated();
 
-        Tag::query()->create([
+        $tag = Tag::query()->create([
             'name' => $data['name'],
             'slug' => Slug::unique(($data['slug'] ?? null) ?: $data['name'], 'tags'),
         ]);
+
+        if ($request->has('seo')) {
+            $seo->saveFor($tag, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.tags.index')->with('status', 'Tag created.');
     }
@@ -55,7 +60,7 @@ class TagController extends Controller
         ]);
     }
 
-    public function update(TagRequest $request, Tag $tag): RedirectResponse
+    public function update(TagRequest $request, Tag $tag, SeoManager $seo): RedirectResponse
     {
         $data = $request->validated();
         $slugSource = filled($data['slug'] ?? null) ? $data['slug'] : $tag->slug;
@@ -64,6 +69,10 @@ class TagController extends Controller
             'name' => $data['name'],
             'slug' => Slug::unique($slugSource, 'tags', $tag->getKey()),
         ]);
+
+        if ($request->has('seo')) {
+            $seo->saveFor($tag, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.tags.index')->with('status', 'Tag updated.');
     }

@@ -20,7 +20,6 @@ class ThemeServiceController extends Controller
         foreach ($services as $item) {
             if (($item['slug'] ?? null) === $slug) {
                 $service = $item;
-
                 break;
             }
         }
@@ -29,11 +28,11 @@ class ThemeServiceController extends Controller
 
         return view($resolver->view('services.show'), [
             'service' => $service,
+            'seoSubject' => $service,
             'otherServices' => $services,
             'seo' => [
                 'title' => $service['title'] ?? $slug,
                 'description' => $service['short_description'] ?? ($service['description'] ?? ''),
-                'type' => 'website',
             ],
         ]);
     }

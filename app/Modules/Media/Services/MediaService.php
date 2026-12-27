@@ -41,7 +41,10 @@ class MediaService
     {
         $media->update([
             'name' => $data['name'],
+            'title' => ($data['title'] ?? null) ?: null,
             'alt_text' => ($data['alt_text'] ?? null) ?: null,
+            'caption' => ($data['caption'] ?? null) ?: null,
+            'description' => ($data['description'] ?? null) ?: null,
         ]);
 
         return $media->refresh();

@@ -5,6 +5,7 @@ use App\Modules\Content\ContentServiceProvider;
 use App\Modules\Dashboard\DashboardServiceProvider;
 use App\Modules\Media\MediaServiceProvider;
 use App\Modules\Navigation\NavigationServiceProvider;
+use App\Modules\SEO\SeoServiceProvider;
 use App\Modules\Settings\SettingsServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
 use App\Modules\Themes\ThemesServiceProvider;
@@ -23,4 +24,5 @@ return [
     NavigationServiceProvider::class,
     SettingsServiceProvider::class,
     ThemesServiceProvider::class,
+    SeoServiceProvider::class,
 ];

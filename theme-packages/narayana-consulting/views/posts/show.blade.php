@@ -13,24 +13,6 @@
         }
         $breadcrumbs[] = ['label' => $post->title];
 
-        $articleSchema = [
-            '@context' => 'https://schema.org',
-            '@type' => 'Article',
-            'headline' => $post->title,
-            'description' => $post->meta_description ?: $post->excerpt,
-            'datePublished' => $post->published_at?->toIso8601String(),
-            'dateModified' => $post->updated_at?->toIso8601String(),
-            'author' => ['@type' => 'Person', 'name' => $authorName],
-            'publisher' => [
-                '@type' => 'Organization',
-                'name' => theme_setting('branding.site_title', 'Narayana Consulting'),
-            ],
-            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('blog.show', $post->slug)],
-        ];
-
-        if ($imageUrl) {
-            $articleSchema['image'] = [$imageUrl];
-        }
     @endphp
 
     <article class="article-single">
@@ -100,5 +82,4 @@
 
     @include('theme::partials.cta')
 
-    <script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
 @endsection

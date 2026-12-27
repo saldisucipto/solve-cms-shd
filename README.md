@@ -300,6 +300,82 @@ Placeholders and assets:
 - Contact details, map embed URL, and social links default to empty placeholders rather than invented data. The inquiry form requires a configured contact email before it can send.
 - No stock photography is bundled; image fields accept Media Library images, with brand-native SVG visual fallbacks.
 - Fonts: Manrope and Inter (SIL Open Font License), bundled under `assets/fonts/`.
+## SEO Engine (CMS Core)
+
+SEO is owned by the CMS core module `app/Modules/SEO/`, not by individual themes.
+
+Module structure:
+
+- `Models/` — polymorphic `SeoMetadata` (title, description, focus keyword, canonical, robots index/follow/directives, Open Graph, Twitter, structured data type, breadcrumb visibility, sitemap inclusion/priority/changefreq) and `Redirect` (source path, destination, 301/302, active state, hits, last hit).
+- `Services/` — `SeoManager`, `MetaResolver`, `CanonicalResolver`, `OpenGraphGenerator`, `StructuredDataGenerator`, `BreadcrumbGenerator`, `SitemapGenerator`, `RobotsManager`, `RedirectManager`, `SeoAnalyzer`, and slug-change observer.
+- `Runtime/` — `SeoContext`, `SeoMetadata`, `StructuredDataResolver`.
+- `Resources/Views/` — centralized `seo::meta`, `seo::json-ld`, `seo::breadcrumbs`, admin settings/redirects, and reusable admin SEO panel.
+- `Database/Migrations/` — `seo_metadata`, `redirects`, media SEO columns.
+
+### Content integration
+
+`Page`, `Post`, `Category`, and `Tag` use `HasSeoMetadata` (`seo()` relation). Generic content types can use `SeoManager::saveForSubject()` and `SeoManager::forView()`.
+
+Admin SEO panel appears on page, post, category, and tag create/edit forms. It includes:
+
+- General SEO: SEO title, meta description, focus keyword, canonical URL, indexing/following.
+- Social sharing: Open Graph title/description/image/type, Twitter card/title/description/image, Media Library picker.
+- Advanced: robots directives, structured data type, breadcrumb visibility, sitemap inclusion/priority/change frequency.
+- Search preview and social preview simulations (clearly labeled as simulation).
+- SEO analysis with Passed / Warning / Needs Improvement statuses and recommendations. Analysis is guidance only and never blocks saving.
+
+Fallback order:
+
+- Title: SEO record title → legacy `meta_title` → content title → homepage title override → default SEO title → site name.
+- Description: SEO record description → legacy `meta_description` → excerpt/content summary → default SEO description → site description.
+- Open Graph and Twitter metadata fall back to SEO title/description, featured image, default social image, and site logo.
+- Canonical: custom canonical → current URL with trailing-slash normalization, query cleanup, optional preferred domain and protocol.
+- Search result pages are `noindex, follow` and canonicalize to the listing URL.
+
+### Structured data
+
+JSON-LD is generated centrally and rendered once via `@include('seo::json-ld')`:
+
+- Organization and WebSite on the homepage (only using configured organization data; no invented address/phone/ratings/reviews).
+- WebPage / AboutPage / ContactPage / CollectionPage depending on context.
+- Article / BlogPosting / NewsArticle for posts with actual author, dates, image, publisher, and main entity URL.
+- Service / ProfessionalService for service contexts with provider and optional image.
+- BreadcrumbList when breadcrumbs are visible and at least two levels exist.
+
+Themes only render metadata; theme-specific meta tags and duplicate JSON-LD were removed from the bundled and Narayana themes.
+
+### Sitemap and robots
+
+- `GET /sitemap.xml` — cached XML sitemap; automatically switches to a sitemap index when more than 45,000 URLs (`/sitemap/{page}.xml` chunks).
+- Includes homepage, published pages, published posts, categories/tags with published posts, and theme services when available. Drafts, noindex records, `sitemap_include=0`, and redirected source URLs are excluded.
+- Respects `seo_sitemap_enabled`, `seo_sitemap_content_types`, per-content sitemap settings, priority, change frequency, and custom canonical URLs.
+- Cache is flushed on content/SEO metadata/settings changes.
+- `GET /robots.txt` — environment-aware: development/staging disallows crawling by default; production allows public crawling, disallows `/admin` and `/storage`, and declares the sitemap. Custom robots text is configurable and validated for basic syntax and accidental CSS/JS blocking. The route replaces the old static `public/robots.txt`; on existing deployments remove `public_html/robots.txt` once so the dynamic route is served.
+
+### Redirects and slugs
+
+- `RedirectManager` handles 301/302, active/inactive, hit counters, duplicate source detection, loop prevention, and chain rejection.
+- Middleware `ResolveSeoRedirects` runs in the web group before content rendering; technical paths (`/admin`, `/storage`, `/sitemap`, `/robots`) are protected.
+- Slug changes on published pages and posts (and categories/tags) create a 301 redirect from the old URL when the source is not used by other content.
+- Admin UI: **Settings → SEO → Redirect Manager**.
+
+### SEO settings
+
+Admin route `/admin/settings/seo` (permissions `seo.view`, `seo.update`; Administrator gets both). Run `php artisan migrate --force` and `php artisan db:seed --force` on existing installations to add SEO tables and permissions. Settings stored through existing `SettingsService`:
+
+- General: default title format (`{title} — {site_name}`), homepage title override, default description, preferred domain, canonical protocol, default Open Graph type, Twitter card, default social image.
+- Organization: name, logo, description, email, phone, address, social profiles.
+- Indexing: default index/follow, sitemap enabled, sitemap content types, robots directives.
+- Technical: custom robots.txt with validation warnings.
+- Theme content SEO page: `/admin/settings/seo/theme-content` lets administrators edit SEO metadata for theme-defined services and industries (stored as `theme-service` / `theme-industry` subjects).
+
+### Media SEO
+
+Media Library now stores `alt_text`, `title`, `caption`, and `description`. Alt text is used by SEO analysis and should describe the image purpose; filenames are not auto-used as alt text.
+
+### Verification
+
+`NarayanaContentSeeder` seeds the Narayana pages, navigation, sample Insights posts, and homepage SEO defaults. `tests/Feature/SEO/SeoEngineTest.php` covers metadata fallbacks, custom social metadata, article/category/tag/page metadata, noindex/sitemap exclusions, admin panel save, settings, redirects, slug-change 301s, robots environment behavior, analyzer, media fields, structured data, service context, and search noindex/canonical.
 
 ## Development
 
@@ -412,3 +488,4 @@ Authorization uses Laravel Gate and Policy with `module.action` permission names
 9. Dynamic Theme Management Phase 4 — Customizer UI: schema-driven Theme Settings, Homepage Sections editor, ordering, enable/disable, repeaters, Media Library and color integration, draft saves (complete)
 10. Dynamic Theme Management Phase 5 — Draft, preview, publish, reset defaults, cache invalidation, runtime helpers (complete)
 11. Dynamic Theme Management Phase 6 — Testing and hardening: ZIP depth/special-file checks, permission matrix, schema mismatch handling, delete cleanup, symlink protection, path disclosure checks, hosting assertions (complete)
+12. Advanced SEO Engine — CMS Core: polymorphic SEO metadata, admin SEO panel/analyzer, Open Graph/Twitter, JSON-LD, sitemap index, robots, canonical, redirects, slug-change redirects, SEO settings, media SEO (complete)

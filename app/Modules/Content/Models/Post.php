@@ -2,6 +2,7 @@
 
 namespace App\Modules\Content\Models;
 
+use App\Modules\SEO\Models\Concerns\HasSeoMetadata;
 use App\Modules\Taxonomy\Models\Category;
 use App\Modules\Taxonomy\Models\Tag;
 use App\Modules\Users\Models\User;
@@ -26,6 +27,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 ])]
 class Post extends Model
 {
+    use HasSeoMetadata;
+
     public const STATUS_DRAFT = 'draft';
 
     public const STATUS_PUBLISHED = 'published';

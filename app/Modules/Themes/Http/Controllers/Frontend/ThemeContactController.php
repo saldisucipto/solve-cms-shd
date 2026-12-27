@@ -16,9 +16,7 @@ class ThemeContactController extends Controller
         $recipient = trim((string) theme_setting('contact.email', ''));
 
         if ($recipient === '' || filter_var($recipient, FILTER_VALIDATE_EMAIL) === false) {
-            return back()
-                ->withInput()
-                ->withErrors(['contact' => 'Email tujuan formulir belum dikonfigurasi. Hubungi administrator website.']);
+            return back()->withInput()->withErrors(['contact' => 'Email tujuan formulir belum dikonfigurasi. Hubungi administrator website.']);
         }
 
         $inquiry = $request->validated();
@@ -31,9 +29,7 @@ class ThemeContactController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return back()
-                ->withInput()
-                ->withErrors(['contact' => 'Pesan belum dapat dikirim saat ini. Silakan coba kembali beberapa saat lagi.']);
+            return back()->withInput()->withErrors(['contact' => 'Pesan belum dapat dikirim saat ini. Silakan coba kembali beberapa saat lagi.']);
         }
 
         return redirect('/contact')->with('status', 'Terima kasih. Pesan Anda telah diterima dan akan ditindaklanjuti.');

@@ -75,7 +75,12 @@
         </section>
 
         <section class="space-y-5 rounded-lg border border-neutral-200 bg-white p-6">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-500">SEO defaults</h2>
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-500">SEO defaults</h2>
+                @can('seo.view')
+                    <a href="{{ route('admin.seo.settings') }}" class="text-sm font-medium text-neutral-600 underline-offset-4 hover:text-neutral-950 hover:underline">SEO Settings &rarr;</a>
+                @endcan
+            </div>
 
             <x-admin::input name="seo_title" label="Default meta title" :value="$settings['seo_title']" />
             <x-admin::textarea name="seo_description" label="Default meta description" :value="$settings['seo_description']" rows="2" />

@@ -16,16 +16,11 @@ class ContactInquiryMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(
-            subject: 'Konsultasi baru dari '.$this->inquiry['full_name'],
-        );
+        return new Envelope(subject: 'Konsultasi baru dari '.$this->inquiry['full_name']);
     }
 
     public function content(): Content
     {
-        return new Content(
-            view: 'themes::mail.contact-inquiry',
-            with: ['inquiry' => $this->inquiry],
-        );
+        return new Content(view: 'themes::mail.contact-inquiry', with: ['inquiry' => $this->inquiry]);
     }
 }

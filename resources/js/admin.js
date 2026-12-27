@@ -187,4 +187,55 @@ $(function () {
             $(this).closest('div').find('[data-color-picker]').val(value.toLowerCase());
         }
     });
+
+    const updateSeoPreview = function ($panel) {
+        const value = function (name) {
+            const $input = $panel.find('[data-seo-field="' + name + '"]');
+            return $input.length ? ($input.val() || '').trim() : '';
+        };
+
+        const fallbackTitle = $panel.attr('data-seo-fallback-title') || '';
+        const fallbackDescription = $panel.attr('data-seo-fallback-description') || '';
+        const title = value('title') || fallbackTitle;
+        const description = value('description') || fallbackDescription;
+        const ogTitle = value('og_title') || title;
+        const ogDescription = value('og_description') || description;
+        const twitterTitle = value('twitter_title') || ogTitle;
+        const twitterDescription = value('twitter_description') || ogDescription;
+
+        $panel.find('[data-seo-preview="title"]').text(title);
+        $panel.find('[data-seo-preview="description"]').text(description);
+        $panel.find('[data-seo-preview="og-title"]').text(ogTitle);
+        $panel.find('[data-seo-preview="og-description"]').text(ogDescription);
+        $panel.find('[data-seo-preview="twitter-title"]').text(twitterTitle);
+        $panel.find('[data-seo-preview="twitter-description"]').text(twitterDescription);
+
+        const $form = $panel.closest('form');
+        const slug = $form.length ? ($form.find('input[name="slug"]').val() || '').trim() : '';
+        const baseUrl = $panel.attr('data-seo-base-url') || '';
+        const prefix = $panel.attr('data-seo-path-prefix') || '/';
+
+        if (slug !== '') {
+            const path = prefix === '/' ? '/' + slug.replace(/^\/+/, '') : prefix + slug.replace(/^\/+/, '');
+            $panel.find('[data-seo-preview="url"]').text(baseUrl + path);
+        } else {
+            $panel.find('[data-seo-preview="url"]').text($panel.attr('data-seo-fallback-url') || baseUrl);
+        }
+    };
+
+    $(document).on('input change', '[data-seo-panel] [data-seo-field]', function () {
+        updateSeoPreview($(this).closest('[data-seo-panel]'));
+    });
+
+    $(document).on('input change', 'form input[name="slug"]', function () {
+        const $panel = $(this).closest('form').find('[data-seo-panel]');
+
+        if ($panel.length) {
+            updateSeoPreview($panel);
+        }
+    });
+
+    $('[data-seo-panel]').each(function () {
+        updateSeoPreview($(this));
+    });
 });
