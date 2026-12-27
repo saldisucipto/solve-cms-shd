@@ -1,0 +1,54 @@
+{
+  "_jquery-OhSiqU86.js": {
+    "file": "assets/jquery-OhSiqU86.js",
+    "name": "jquery"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2": {
+    "file": "assets/fa-regular-400-DRN8N0d1.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
+    "file": "assets/fa-solid-900-IAB4Droh.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  },
+  "resources/css/admin.css": {
+    "file": "assets/admin-PXU-nI2D.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true,
+    "assets": [
+      "assets/fa-solid-900-IAB4Droh.woff2",
+      "assets/fa-regular-400-DRN8N0d1.woff2"
+    ]
+  },
+  "resources/css/frontend.css": {
+    "file": "assets/frontend-CH-dV-PZ.css",
+    "name": "frontend",
+    "names": [
+      "frontend.css"
+    ],
+    "src": "resources/css/frontend.css",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-Ct6TN3KC.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_jquery-OhSiqU86.js"
+    ]
+  },
+  "resources/js/frontend.js": {
+    "file": "assets/frontend-D7tAvGth.js",
+    "name": "frontend",
+    "src": "resources/js/frontend.js",
+    "isEntry": true,
+    "imports": [
+      "_jquery-OhSiqU86.js"
+    ]
+  }
+}
