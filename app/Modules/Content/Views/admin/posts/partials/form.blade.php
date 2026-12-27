@@ -24,12 +24,6 @@
                 <x-admin::textarea name="excerpt" label="Excerpt" :value="$post->excerpt" rows="2" />
                 <x-admin::textarea name="content" label="Content" :value="$post->content" rows="14" />
             </div>
-
-            <div class="space-y-5 rounded-lg border border-neutral-200 bg-white p-6">
-                <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-500">SEO</h2>
-                <x-admin::input name="meta_title" label="Meta title" :value="$post->meta_title" />
-                <x-admin::textarea name="meta_description" label="Meta description" :value="$post->meta_description" rows="2" />
-            </div>
         </div>
 
         <div class="space-y-6">
@@ -91,6 +85,12 @@
             </div>
         </div>
     </div>
+
+    @include('seo::admin.partials.panel', [
+        'seoRecord' => $post->exists ? $post->seo : null,
+        'subject' => $post,
+        'seoPathPrefix' => '/blog/',
+    ])
 
     <div class="flex items-center gap-3">
         <x-admin::button>

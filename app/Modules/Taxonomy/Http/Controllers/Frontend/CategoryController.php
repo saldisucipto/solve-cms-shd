@@ -19,10 +19,12 @@ class CategoryController extends Controller
             ->published()
             ->with('category')
             ->latest('published_at')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view($this->themes->view('categories.show'), [
             'category' => $category,
+            'seoSubject' => $category,
             'posts' => $posts,
             'seo' => [
                 'title' => $category->name,

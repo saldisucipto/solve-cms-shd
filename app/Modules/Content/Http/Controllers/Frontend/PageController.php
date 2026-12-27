@@ -25,6 +25,7 @@ class PageController extends Controller
 
         return view($themes->view('pages.show'), [
             'page' => $page,
+            'seoSubject' => $page,
             'seo' => [
                 'title' => $page->meta_title ?: $page->title,
                 'description' => $page->meta_description,

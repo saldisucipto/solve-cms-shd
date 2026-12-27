@@ -1,0 +1,323 @@
+{
+    "schema_version": "1.0",
+    "sections": [
+        {
+            "key": "hero",
+            "type": "hero",
+            "label": "Hero",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Professional Tax Consulting & Business Advisory",
+                    "max_length": 120
+                },
+                "heading": {
+                    "type": "text",
+                    "label": "Headline",
+                    "default": "Strategic Tax Solutions for Better Business Decisions.",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Subheadline",
+                    "default": "Your trusted partner in navigating tax complexity, strengthening compliance, and supporting sustainable business growth.",
+                    "rows": 3,
+                    "max_length": 600
+                },
+                "primary_label": {
+                    "type": "text",
+                    "label": "Label tombol utama",
+                    "default": "Explore Our Services",
+                    "max_length": 60
+                },
+                "primary_url": {
+                    "type": "url",
+                    "label": "URL tombol utama",
+                    "default": "/services"
+                },
+                "secondary_label": {
+                    "type": "text",
+                    "label": "Label tombol sekunder",
+                    "default": "Contact Our Team",
+                    "max_length": 60
+                },
+                "secondary_url": {
+                    "type": "url",
+                    "label": "URL tombol sekunder",
+                    "default": "/contact"
+                },
+                "image": {
+                    "type": "image",
+                    "label": "Gambar hero",
+                    "default": ""
+                }
+            }
+        },
+        {
+            "key": "intro",
+            "type": "intro",
+            "label": "Company Introduction",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Tentang Narayana",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Your Trusted Partner in Tax and Business Advisory",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Narayana Consulting is a professional tax consulting firm established in 2022, committed to helping businesses navigate taxation matters with clarity, confidence, and professionalism.",
+                    "rows": 3,
+                    "max_length": 600
+                },
+                "body": {
+                    "type": "textarea",
+                    "label": "Paragraf tambahan",
+                    "default": "Kami bekerja bersama tim manajemen untuk memahami konteks bisnis, menyusun pertimbangan yang terukur, dan menjaga kepatuhan terhadap peraturan yang berlaku.",
+                    "rows": 3,
+                    "max_length": 800
+                },
+                "link_label": {
+                    "type": "text",
+                    "label": "Label tautan",
+                    "default": "Selengkapnya tentang kami",
+                    "max_length": 80
+                },
+                "link_url": {
+                    "type": "url",
+                    "label": "URL tautan",
+                    "default": "/about"
+                },
+                "image": {
+                    "type": "image",
+                    "label": "Gambar pendukung",
+                    "default": ""
+                }
+            }
+        },
+        {
+            "key": "why",
+            "type": "why",
+            "label": "Why Narayana",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Why Narayana",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Why Businesses Choose Narayana Consulting",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Pendekatan kerja yang menekankan pemahaman konteks bisnis, kejelasan komunikasi, dan akurasi profesional.",
+                    "rows": 2,
+                    "max_length": 500
+                }
+            }
+        },
+        {
+            "key": "services",
+            "type": "services",
+            "label": "Our Services",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Our Services",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Comprehensive Tax Consulting Services",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Layanan konsultasi dan pendampingan perpajakan yang dapat disesuaikan dengan kebutuhan bisnis Anda.",
+                    "rows": 2,
+                    "max_length": 500
+                },
+                "link_label": {
+                    "type": "text",
+                    "label": "Label tautan",
+                    "default": "Lihat semua layanan",
+                    "max_length": 80
+                },
+                "link_url": {
+                    "type": "url",
+                    "label": "URL tautan",
+                    "default": "/services"
+                }
+            }
+        },
+        {
+            "key": "industries",
+            "type": "industries",
+            "label": "Industries",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Industries",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Supporting Businesses Across Industries",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Pengalaman mendampingi perusahaan dari berbagai sektor dengan perhatian pada karakteristik operasional masing-masing.",
+                    "rows": 2,
+                    "max_length": 500
+                },
+                "link_label": {
+                    "type": "text",
+                    "label": "Label tautan",
+                    "default": "Lihat sektor usaha",
+                    "max_length": 80
+                },
+                "link_url": {
+                    "type": "url",
+                    "label": "URL tautan",
+                    "default": "/industries"
+                }
+            }
+        },
+        {
+            "key": "approach",
+            "type": "approach",
+            "label": "Our Approach",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Our Approach",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "A Structured Approach to Better Tax Decisions",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Empat tahap kerja yang membantu memastikan setiap pertimbangan disusun secara terarah.",
+                    "rows": 2,
+                    "max_length": 500
+                }
+            }
+        },
+        {
+            "key": "insights",
+            "type": "insights",
+            "label": "Insights",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Insights",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Tax Insights & Business Perspectives",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Catatan dan perspektif praktis mengenai isu perpajakan serta keputusan bisnis.",
+                    "rows": 2,
+                    "max_length": 500
+                },
+                "link_label": {
+                    "type": "text",
+                    "label": "Label tautan",
+                    "default": "Lihat semua insights",
+                    "max_length": 80
+                },
+                "link_url": {
+                    "type": "url",
+                    "label": "URL tautan",
+                    "default": "/blog"
+                }
+            }
+        },
+        {
+            "key": "cta",
+            "type": "cta",
+            "label": "Call to Action",
+            "enabled_by_default": true,
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Mulai Diskusi",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Let's Navigate Tax Matters with Confidence.",
+                    "max_length": 200,
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Connect with Narayana Consulting to discuss your business and taxation needs.",
+                    "rows": 2,
+                    "max_length": 500
+                },
+                "button_label": {
+                    "type": "text",
+                    "label": "Label tombol",
+                    "default": "Talk to Our Team",
+                    "max_length": 60
+                },
+                "button_url": {
+                    "type": "url",
+                    "label": "URL tombol",
+                    "default": "/contact"
+                }
+            }
+        }
+    ]
+}

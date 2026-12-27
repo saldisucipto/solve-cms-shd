@@ -8,6 +8,12 @@
         <x-admin::textarea name="description" label="Description" :value="$category->description" rows="3" />
     </div>
 
+    @include('seo::admin.partials.panel', [
+        'seoRecord' => $category->exists ? $category->seo : null,
+        'subject' => $category,
+        'seoPathPrefix' => '/category/',
+    ])
+
     <div class="flex items-center gap-3">
         <x-admin::button>
             <x-admin::icon name="fa-solid fa-floppy-disk" size="sm" />

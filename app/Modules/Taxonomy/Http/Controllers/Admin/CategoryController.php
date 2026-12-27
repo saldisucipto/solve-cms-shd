@@ -4,6 +4,7 @@ namespace App\Modules\Taxonomy\Http\Controllers\Admin;
 
 use App\Core\Support\Slug;
 use App\Http\Controllers\Controller;
+use App\Modules\SEO\Services\SeoManager;
 use App\Modules\Taxonomy\Http\Requests\CategoryRequest;
 use App\Modules\Taxonomy\Models\Category;
 use Illuminate\Http\RedirectResponse;
@@ -34,15 +35,19 @@ class CategoryController extends Controller
         ]);
     }
 
-    public function store(CategoryRequest $request): RedirectResponse
+    public function store(CategoryRequest $request, SeoManager $seo): RedirectResponse
     {
         $data = $request->validated();
 
-        Category::query()->create([
+        $category = Category::query()->create([
             'name' => $data['name'],
             'slug' => Slug::unique(($data['slug'] ?? null) ?: $data['name'], 'categories'),
             'description' => ($data['description'] ?? null) ?: null,
         ]);
+
+        if ($request->has('seo')) {
+            $seo->saveFor($category, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.categories.index')->with('status', 'Category created.');
     }
@@ -56,7 +61,7 @@ class CategoryController extends Controller
         ]);
     }
 
-    public function update(CategoryRequest $request, Category $category): RedirectResponse
+    public function update(CategoryRequest $request, Category $category, SeoManager $seo): RedirectResponse
     {
         $data = $request->validated();
         $slugSource = filled($data['slug'] ?? null) ? $data['slug'] : $category->slug;
@@ -66,6 +71,10 @@ class CategoryController extends Controller
             'slug' => Slug::unique($slugSource, 'categories', $category->getKey()),
             'description' => ($data['description'] ?? null) ?: null,
         ]);
+
+        if ($request->has('seo')) {
+            $seo->saveFor($category, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.categories.index')->with('status', 'Category updated.');
     }

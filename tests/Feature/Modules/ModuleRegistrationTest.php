@@ -7,6 +7,7 @@ use App\Modules\Content\ContentServiceProvider;
 use App\Modules\Dashboard\DashboardServiceProvider;
 use App\Modules\Media\MediaServiceProvider;
 use App\Modules\Navigation\NavigationServiceProvider;
+use App\Modules\SEO\SeoServiceProvider;
 use App\Modules\Settings\SettingsServiceProvider;
 use App\Modules\Taxonomy\TaxonomyServiceProvider;
 use App\Modules\Themes\ThemesServiceProvider;
@@ -28,7 +29,7 @@ class ModuleRegistrationTest extends TestCase
     {
         $hints = app('view')->getFinder()->getHints();
 
-        foreach (['dashboard', 'users', 'access', 'content', 'media', 'taxonomy', 'navigation', 'settings'] as $namespace) {
+        foreach (['dashboard', 'users', 'access', 'content', 'media', 'taxonomy', 'navigation', 'settings', 'themes', 'seo'] as $namespace) {
             $this->assertArrayHasKey($namespace, $hints);
         }
     }
@@ -45,6 +46,7 @@ class ModuleRegistrationTest extends TestCase
             NavigationServiceProvider::class,
             SettingsServiceProvider::class,
             ThemesServiceProvider::class,
+            SeoServiceProvider::class,
         ];
     }
 }

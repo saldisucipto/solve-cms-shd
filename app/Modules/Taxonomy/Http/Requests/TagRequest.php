@@ -2,12 +2,15 @@
 
 namespace App\Modules\Taxonomy\Http\Requests;
 
+use App\Modules\SEO\Http\Requests\Concerns\ValidatesSeoInput;
 use App\Modules\Taxonomy\Models\Tag;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class TagRequest extends FormRequest
 {
+    use ValidatesSeoInput;
+
     public function authorize(): bool
     {
         $user = $this->user();
@@ -37,6 +40,7 @@ class TagRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', $slugRule],
+            ...$this->seoRules(),
         ];
     }
 }

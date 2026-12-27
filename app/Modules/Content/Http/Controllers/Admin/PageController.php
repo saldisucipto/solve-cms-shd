@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Content\Http\Requests\PageRequest;
 use App\Modules\Content\Models\Page;
 use App\Modules\Content\Services\PageService;
+use App\Modules\SEO\Services\SeoManager;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -43,9 +44,13 @@ class PageController extends Controller
         ]);
     }
 
-    public function store(PageRequest $request, PageService $pages): RedirectResponse
+    public function store(PageRequest $request, PageService $pages, SeoManager $seo): RedirectResponse
     {
         $page = $pages->create($request->validated(), $request->user());
+
+        if ($request->has('seo')) {
+            $seo->saveFor($page, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.pages.edit', $page)->with('status', 'Page created.');
     }
@@ -60,9 +65,13 @@ class PageController extends Controller
         ]);
     }
 
-    public function update(PageRequest $request, Page $page, PageService $pages): RedirectResponse
+    public function update(PageRequest $request, Page $page, PageService $pages, SeoManager $seo): RedirectResponse
     {
         $pages->update($page, $request->validated());
+
+        if ($request->has('seo')) {
+            $seo->saveFor($page, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.pages.edit', $page)->with('status', 'Page updated.');
     }

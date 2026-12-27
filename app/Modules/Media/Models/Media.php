@@ -12,12 +12,15 @@ use Illuminate\Support\Str;
 #[Fillable([
     'user_id',
     'name',
+    'title',
     'file_name',
     'mime_type',
     'disk',
     'path',
     'size',
     'alt_text',
+    'caption',
+    'description',
 ])]
 class Media extends Model
 {

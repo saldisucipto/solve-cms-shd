@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Content\Http\Requests\PostRequest;
 use App\Modules\Content\Models\Post;
 use App\Modules\Content\Services\PostService;
+use App\Modules\SEO\Services\SeoManager;
 use App\Modules\Taxonomy\Models\Category;
 use App\Modules\Taxonomy\Models\Tag;
 use Illuminate\Http\RedirectResponse;
@@ -46,9 +47,13 @@ class PostController extends Controller
         ]);
     }
 
-    public function store(PostRequest $request, PostService $posts): RedirectResponse
+    public function store(PostRequest $request, PostService $posts, SeoManager $seo): RedirectResponse
     {
         $post = $posts->create($request->validated(), $request->user());
+
+        if ($request->has('seo')) {
+            $seo->saveFor($post, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.posts.edit', $post)->with('status', 'Post created.');
     }
@@ -66,9 +71,13 @@ class PostController extends Controller
         ]);
     }
 
-    public function update(PostRequest $request, Post $post, PostService $posts): RedirectResponse
+    public function update(PostRequest $request, Post $post, PostService $posts, SeoManager $seo): RedirectResponse
     {
         $posts->update($post, $request->validated());
+
+        if ($request->has('seo')) {
+            $seo->saveFor($post, (array) $request->input('seo', []));
+        }
 
         return redirect()->route('admin.posts.edit', $post)->with('status', 'Post updated.');
     }

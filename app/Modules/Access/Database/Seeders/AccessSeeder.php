@@ -42,6 +42,7 @@ class AccessSeeder extends Seeder
                     'tags.view', 'tags.create', 'tags.update', 'tags.delete',
                     'navigation.view', 'navigation.manage',
                     'settings.view', 'settings.update',
+                    'seo.view', 'seo.update',
                     'themes.view', 'themes.install', 'themes.preview', 'themes.activate',
                     'themes.update', 'themes.export', 'themes.delete', 'themes.restore',
                     'themes.customize', 'themes.publish',

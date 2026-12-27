@@ -7,6 +7,12 @@
         <x-admin::input name="slug" label="Slug" :value="$tag->slug" placeholder="Generated from the name when empty" />
     </div>
 
+    @include('seo::admin.partials.panel', [
+        'seoRecord' => $tag->exists ? $tag->seo : null,
+        'subject' => $tag,
+        'seoPathPrefix' => '/tag/',
+    ])
+
     <div class="flex items-center gap-3">
         <x-admin::button>
             <x-admin::icon name="fa-solid fa-floppy-disk" size="sm" />

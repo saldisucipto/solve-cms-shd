@@ -2,12 +2,15 @@
 
 namespace App\Modules\Taxonomy\Http\Requests;
 
+use App\Modules\SEO\Http\Requests\Concerns\ValidatesSeoInput;
 use App\Modules\Taxonomy\Models\Category;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class CategoryRequest extends FormRequest
 {
+    use ValidatesSeoInput;
+
     public function authorize(): bool
     {
         $user = $this->user();
@@ -38,6 +41,7 @@ class CategoryRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', $slugRule],
             'description' => ['nullable', 'string', 'max:1000'],
+            ...$this->seoRules(),
         ];
     }
 }

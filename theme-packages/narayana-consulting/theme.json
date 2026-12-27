@@ -1,0 +1,16 @@
+{
+    "name": "Narayana Consulting",
+    "slug": "narayana-consulting",
+    "version": "1.0.0",
+    "spec_version": "1.1",
+    "description": "Corporate theme for Narayana Consulting — Tax Consulting & Business Advisory.",
+    "author": "Narayana Consulting",
+    "license": "Proprietary",
+    "requires": {
+        "cms": ">=1.0.0",
+        "php": ">=8.3"
+    },
+    "settings": "config/settings.json",
+    "homepage_sections": "config/homepage-sections.json",
+    "screenshot": "screenshot.png"
+}

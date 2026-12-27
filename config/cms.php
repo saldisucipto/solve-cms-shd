@@ -86,6 +86,10 @@ return [
             'settings.view',
             'settings.update',
         ],
+        'SEO' => [
+            'seo.view',
+            'seo.update',
+        ],
         'Appearance' => [
             'themes.view',
             'themes.install',
