@@ -3,6 +3,9 @@
 use App\Modules\Themes\Http\Controllers\Admin\ThemeController;
 use App\Modules\Themes\Http\Controllers\Admin\ThemeCustomizeController;
 use App\Modules\Themes\Http\Controllers\Admin\ThemePreviewController;
+use App\Modules\Themes\Http\Controllers\Frontend\ThemeContactController;
+use App\Modules\Themes\Http\Controllers\Frontend\ThemeServiceController;
+use App\Modules\Themes\Http\Controllers\Frontend\ThemeSitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'active'])
@@ -31,3 +34,9 @@ Route::middleware(['web', 'auth', 'active'])
 Route::middleware(['web', 'auth', 'active', 'signed'])
     ->get('admin/appearance/themes/{theme}/preview', [ThemePreviewController::class, 'show'])
     ->name('admin.themes.preview');
+
+Route::middleware(['web'])->group(function (): void {
+    Route::get('services/{slug}', ThemeServiceController::class)->name('theme.service.show');
+    Route::post('contact', ThemeContactController::class)->middleware('throttle:5,1')->name('theme.contact.submit');
+    Route::get('sitemap.xml', ThemeSitemapController::class)->name('theme.sitemap');
+});

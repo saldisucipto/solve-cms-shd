@@ -3,6 +3,7 @@
 namespace App\Services\Theme;
 
 use App\Modules\Media\Models\Media;
+use App\Modules\Navigation\Models\Menu;
 use App\Modules\Settings\Services\SettingsService;
 use Illuminate\View\View;
 
@@ -17,6 +18,7 @@ class FrontendComposer
 
         $view->with('site', $site);
         $view->with('seo', $this->seo($seo, $site));
+        $view->with('menus', Menu::query()->with('items')->get()->keyBy('slug'));
     }
 
     private function seo(array $seo, array $site): array

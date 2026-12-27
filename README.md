@@ -267,6 +267,40 @@ Additional protections and regression coverage:
 
 Phase 6 status: complete.
 
+## Narayana Consulting theme
+
+The Narayana Consulting corporate theme lives in `theme-packages/narayana-consulting/` and is installable as `theme-packages/narayana-consulting.zip` (rebuild with `php scripts/build-narayana-theme.php`).
+
+Install:
+
+1. Open **Appearance → Themes** and install `theme-packages/narayana-consulting.zip`.
+2. Open **Theme details → Customize** and review Branding, Colors, Header, Services, Industries, Approach, About, Contact, Footer, and CTA.
+3. Publish the customization draft and activate the theme.
+4. Run `php artisan db:seed --class=NarayanaContentSeeder --force` to create the `about`, `services`, `industries`, `contact`, `privacy-policy`, and `terms-conditions` pages, the `main` navigation menu, sample Insights posts/categories, and CMS site settings.
+
+Theme package contents:
+
+- `config/settings.json` and `config/homepage-sections.json` — full Theme Customizer schema with Indonesian default content, brand colors, services, industries, approach steps, values, FAQ, contact, footer, and CTA.
+- `views/` — layout, home sections, about/services/industries/contact pages, service detail, Insights listing/detail, category listing, components, and SEO/structured-data partials.
+- `assets/` — self-contained CSS, vanilla JS, locally bundled Manrope/Inter fonts, and brand-native SVG visuals. No CDN dependency.
+- `screenshot.png` and `README.md`.
+
+CMS integration added for this theme:
+
+- `theme_setting()`, `theme_sections()`, and `theme_asset()` used throughout; customization is draft/publish managed through the existing theme manager.
+- Navigation comes from the existing Navigation module menu (`header.menu_slug`, default `main`) through `FrontendComposer`.
+- Insights listing supports search and category filtering; post detail includes related articles.
+- Frontend routes: `GET /services/{slug}` (service detail from published theme settings), `POST /contact` (validated inquiry form + mail to configured contact email, throttled), and `GET /sitemap.xml`.
+- Structured data: Organization (layout), BreadcrumbList, Article, and Service.
+- Theme pages (`about`, `services`, `industries`, `contact`) are resolved through existing CMS Pages and specialized theme views; privacy and terms placeholders are CMS pages.
+
+Placeholders and assets:
+
+- The official Narayana Consulting logo file is not present in this workspace. The theme does not redraw the logo; upload it in **Customize → Branding → Logo** (or CMS Settings logo is used as fallback). Until then, a typographic wordmark is rendered.
+- Contact details, map embed URL, and social links default to empty placeholders rather than invented data. The inquiry form requires a configured contact email before it can send.
+- No stock photography is bundled; image fields accept Media Library images, with brand-native SVG visual fallbacks.
+- Fonts: Manrope and Inter (SIL Open Font License), bundled under `assets/fonts/`.
+
 ## Development
 
 ```bash

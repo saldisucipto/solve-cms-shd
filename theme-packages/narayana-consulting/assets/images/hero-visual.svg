@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1080" width="960" height="1080" role="img" aria-label="">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2858"/>
+      <stop offset="1" stop-color="#123D82"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="1080" fill="url(#bg)"/>
+  <rect width="960" height="1080" fill="url(#grid)"/>
+  <rect x="0" y="0" width="12" height="1080" fill="#E6B91E"/>
+  <g fill="none" stroke="#E6B91E" stroke-opacity="0.55" stroke-width="1.5">
+    <rect x="112" y="118" width="520" height="640"/>
+    <rect x="152" y="158" width="520" height="640"/>
+    <path d="M112 758L632 118M152 798L672 158"/>
+  </g>
+  <rect x="112" y="118" width="520" height="640" fill="#FFFFFF" fill-opacity="0.045"/>
+  <g fill="#FFFFFF" fill-opacity="0.16">
+    <rect x="170" y="240" width="250" height="12"/>
+    <rect x="170" y="278" width="330" height="8"/>
+    <rect x="170" y="304" width="290" height="8"/>
+    <rect x="170" y="364" width="140" height="10"/>
+    <rect x="170" y="398" width="390" height="1"/>
+    <rect x="170" y="430" width="100" height="8"/>
+    <rect x="170" y="452" width="360" height="8"/>
+    <rect x="170" y="474" width="320" height="8"/>
+    <rect x="170" y="520" width="100" height="8"/>
+    <rect x="170" y="542" width="380" height="8"/>
+    <rect x="170" y="564" width="270" height="8"/>
+    <rect x="170" y="616" width="180" height="42"/>
+  </g>
+  <rect x="170" y="616" width="180" height="42" fill="none" stroke="#E6B91E" stroke-width="2"/>
+  <circle cx="742" cy="816" r="118" fill="#E6B91E" fill-opacity="0.12"/>
+  <circle cx="742" cy="816" r="118" fill="none" stroke="#E6B91E" stroke-width="2"/>
+  <path d="M676 816h132M742 750v132" stroke="#E6B91E" stroke-width="1.5" stroke-opacity="0.7"/>
+  <g fill="#FFFFFF" fill-opacity="0.72" font-family="Manrope, Arial, sans-serif" font-size="18" letter-spacing="4">
+    <text x="112" y="900">NARAYANA CONSULTING</text>
+  </g>
+  <g fill="#E6B91E" font-family="Manrope, Arial, sans-serif" font-size="13" letter-spacing="3">
+    <text x="112" y="934">TAX CONSULTING &amp; BUSINESS ADVISORY</text>
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.34" font-family="Inter, Arial, sans-serif" font-size="12">
+    <text x="112" y="1000">Strategic tax considerations for business decisions</text>
+  </g>
+</svg>

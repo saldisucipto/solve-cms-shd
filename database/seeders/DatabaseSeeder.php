@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             AccessSeeder::class,
             SettingsSeeder::class,
             AdminUserSeeder::class,
+            NarayanaContentSeeder::class,
         ]);
     }
 }

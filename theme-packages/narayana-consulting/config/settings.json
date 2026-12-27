@@ -1,0 +1,896 @@
+{
+    "schema_version": "1.0",
+    "groups": {
+        "branding": {
+            "label": "Branding",
+            "description": "Identitas utama Narayana Consulting yang tampil di header, footer, dan metadata.",
+            "fields": {
+                "site_title": {
+                    "type": "text",
+                    "label": "Nama perusahaan",
+                    "default": "Narayana Consulting",
+                    "max_length": 120,
+                    "required": true
+                },
+                "tagline": {
+                    "type": "text",
+                    "label": "Tagline",
+                    "default": "Professional Tax Consulting & Business Advisory",
+                    "max_length": 160
+                },
+                "logo": {
+                    "type": "image",
+                    "label": "Logo resmi",
+                    "default": ""
+                },
+                "favicon": {
+                    "type": "image",
+                    "label": "Favicon",
+                    "default": ""
+                }
+            }
+        },
+        "colors": {
+            "label": "Warna",
+            "description": "Palet warna mengikuti identitas resmi Narayana Consulting.",
+            "fields": {
+                "primary": {
+                    "type": "color",
+                    "label": "Primary Navy",
+                    "default": "#123D82"
+                },
+                "secondary": {
+                    "type": "color",
+                    "label": "Navy Dark",
+                    "default": "#0B2858"
+                },
+                "accent": {
+                    "type": "color",
+                    "label": "Gold Accent",
+                    "default": "#E6B91E"
+                },
+                "accent_light": {
+                    "type": "color",
+                    "label": "Gold Light",
+                    "default": "#F7D923"
+                },
+                "background": {
+                    "type": "color",
+                    "label": "Background",
+                    "default": "#FFFFFF"
+                },
+                "surface": {
+                    "type": "color",
+                    "label": "Light Background",
+                    "default": "#F5F6F8"
+                },
+                "text": {
+                    "type": "color",
+                    "label": "Text Charcoal",
+                    "default": "#202124"
+                },
+                "border": {
+                    "type": "color",
+                    "label": "Border",
+                    "default": "#E5E7EB"
+                }
+            }
+        },
+        "header": {
+            "label": "Header",
+            "description": "Navigasi utama menggunakan menu dari modul Navigation.",
+            "fields": {
+                "style": {
+                    "type": "select",
+                    "label": "Gaya header",
+                    "default": "line",
+                    "options": {
+                        "line": "Garis bawah tipis",
+                        "elevated": "Bayangan halus"
+                    }
+                },
+                "menu_slug": {
+                    "type": "text",
+                    "label": "Slug menu navigasi",
+                    "default": "main",
+                    "max_length": 60
+                },
+                "show_topbar": {
+                    "type": "boolean",
+                    "label": "Tampilkan top bar informasi",
+                    "default": true
+                },
+                "topbar_text": {
+                    "type": "text",
+                    "label": "Teks top bar",
+                    "default": "Tax Consulting & Business Advisory",
+                    "max_length": 160
+                },
+                "cta_label": {
+                    "type": "text",
+                    "label": "Label CTA",
+                    "default": "Consult With Us",
+                    "max_length": 60
+                },
+                "cta_url": {
+                    "type": "url",
+                    "label": "URL CTA",
+                    "default": "/contact"
+                }
+            }
+        },
+        "company": {
+            "label": "Perusahaan",
+            "fields": {
+                "founded": {
+                    "type": "number",
+                    "label": "Tahun berdiri",
+                    "default": 2022,
+                    "min": 1900,
+                    "max": 2100
+                },
+                "industry": {
+                    "type": "text",
+                    "label": "Industri",
+                    "default": "Tax Consulting & Business Advisory",
+                    "max_length": 160
+                },
+                "short_description": {
+                    "type": "textarea",
+                    "label": "Deskripsi singkat",
+                    "default": "Narayana Consulting adalah perusahaan konsultan pajak yang menyediakan layanan konsultasi dan pendampingan perpajakan untuk kebutuhan bisnis dan perusahaan.",
+                    "rows": 3,
+                    "max_length": 500
+                }
+            }
+        },
+        "services": {
+            "label": "Layanan",
+            "description": "Kategori layanan yang tampil di homepage, halaman Services, footer, dan formulir kontak.",
+            "fields": {
+                "intro_title": {
+                    "type": "text",
+                    "label": "Judul pengantar",
+                    "default": "Comprehensive Tax Consulting Services",
+                    "max_length": 160
+                },
+                "intro_body": {
+                    "type": "textarea",
+                    "label": "Pengantar",
+                    "default": "Narayana Consulting menyediakan layanan konsultasi dan pendampingan perpajakan yang disusun sesuai kebutuhan bisnis serta regulasi yang berlaku.",
+                    "rows": 3,
+                    "max_length": 600
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Daftar layanan",
+                    "max_items": 20,
+                    "fields": {
+                        "slug": {
+                            "type": "text",
+                            "label": "Slug",
+                            "default": "",
+                            "max_length": 80,
+                            "required": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Nama layanan",
+                            "default": "",
+                            "max_length": 120,
+                            "required": true
+                        },
+                        "icon": {
+                            "type": "select",
+                            "label": "Ikon",
+                            "default": "file-check",
+                            "options": {
+                                "file-check": "Dokumen & kepatuhan",
+                                "messages": "Advisory",
+                                "search": "Review",
+                                "scale": "Dispute",
+                                "chart": "Planning",
+                                "briefcase": "Business advisory",
+                                "shield": "Perlindungan",
+                                "compass": "Strategi",
+                                "users": "Profesional",
+                                "layers": "Struktur",
+                                "factory": "Manufaktur",
+                                "truck": "Perdagangan",
+                                "cpu": "Teknologi",
+                                "building": "Konstruksi",
+                                "target": "Fokus",
+                                "award": "Kualitas"
+                            }
+                        },
+                        "short_description": {
+                            "type": "textarea",
+                            "label": "Deskripsi singkat",
+                            "default": "",
+                            "rows": 2,
+                            "max_length": 300
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Deskripsi lengkap",
+                            "default": "",
+                            "rows": 5,
+                            "max_length": 3000
+                        },
+                        "scope": {
+                            "type": "textarea",
+                            "label": "Cakupan layanan (satu poin per baris)",
+                            "default": "",
+                            "rows": 4,
+                            "max_length": 2000
+                        }
+                    },
+                    "default": [
+                        {
+                            "slug": "tax-compliance",
+                            "title": "Tax Compliance",
+                            "icon": "file-check",
+                            "short_description": "Administrasi, pelaporan, dan dukungan kepatuhan perpajakan.",
+                            "description": "Pendampingan dalam administrasi perpajakan, penyusunan dan pelaporan kewajiban pajak, serta pemantauan kepatuhan sesuai peraturan yang berlaku.",
+                            "scope": "Administrasi dokumen perpajakan\nDukungan penyusunan dan pelaporan\nPemantauan tenggat kewajiban pajak\nKoordinasi dengan pihak terkait"
+                        },
+                        {
+                            "slug": "tax-advisory",
+                            "title": "Tax Advisory",
+                            "icon": "messages",
+                            "short_description": "Konsultasi pajak dan panduan strategis terkait perpajakan.",
+                            "description": "Diskusi dan konsultasi atas pertanyaan perpajakan yang timbul dalam kegiatan bisnis, termasuk penilaian awal atas implikasi pajak dari suatu transaksi atau kebijakan perusahaan.",
+                            "scope": "Konsultasi isu perpajakan\nPenilaian implikasi pajak transaksi\nCatatan pertimbangan perpajakan\nDiskusi bersama tim manajemen"
+                        },
+                        {
+                            "slug": "tax-review",
+                            "title": "Tax Review",
+                            "icon": "search",
+                            "short_description": "Penelaahan posisi pajak dan identifikasi potensi risiko.",
+                            "description": "Penelaahan atas posisi dan dokumentasi perpajakan untuk mengidentifikasi potensi risiko serta area yang memerlukan perhatian lebih lanjut.",
+                            "scope": "Penelaahan posisi pajak\nIdentifikasi wilayah risiko\nEvaluasi dokumentasi pendukung\nRekomendasi tindak lanjut"
+                        },
+                        {
+                            "slug": "tax-dispute-assistance",
+                            "title": "Tax Dispute Assistance",
+                            "icon": "scale",
+                            "short_description": "Pendampingan profesional dalam menghadapi sengketa perpajakan.",
+                            "description": "Dukungan profesional dalam memahami proses, menyiapkan materi, dan mendampingi komunikasi atas sengketa atau pemeriksaan perpajakan sesuai lingkup penugasan.",
+                            "scope": "Pemahaman konteks sengketa\nPenyiapan materi pendukung\nPendampingan komunikasi\nKoordinasi langkah tindak lanjut"
+                        },
+                        {
+                            "slug": "tax-planning",
+                            "title": "Tax Planning",
+                            "icon": "chart",
+                            "short_description": "Dukungan perencanaan pajak yang selaras dengan regulasi.",
+                            "description": "Dukungan dalam merencanakan struktur dan langkah bisnis dengan mempertimbangkan ketentuan perpajakan yang berlaku secara bertanggung jawab.",
+                            "scope": "Pemetaan kebutuhan perencanaan\nAnalisis alternatif yang relevan\nPertimbangan kepatuhan regulasi\nDokumentasi pendekatan yang dipilih"
+                        },
+                        {
+                            "slug": "business-advisory",
+                            "title": "Business Advisory",
+                            "icon": "briefcase",
+                            "short_description": "Layanan advisory bisnis untuk mendukung pengambilan keputusan.",
+                            "description": "Dukungan advisory yang berfokus pada pertimbangan bisnis dan perpajakan agar keputusan perusahaan dapat diambil secara lebih terukur.",
+                            "scope": "Diskusi konteks bisnis\nAnalisis pertimbangan utama\nSintesis opsi dan implikasi\nDukungan pengambilan keputusan"
+                        }
+                    ]
+                }
+            }
+        },
+        "industries": {
+            "label": "Industri",
+            "description": "Sektor usaha yang didampingi. Related services diisi slug layanan dipisahkan koma.",
+            "fields": {
+                "intro_title": {
+                    "type": "text",
+                    "label": "Judul pengantar",
+                    "default": "Supporting Businesses Across Industries",
+                    "max_length": 160
+                },
+                "intro_body": {
+                    "type": "textarea",
+                    "label": "Pengantar",
+                    "default": "Kami mendampingi perusahaan dari berbagai sektor dengan perhatian pada karakteristik operasional dan pertimbangan perpajakan masing-masing.",
+                    "rows": 3,
+                    "max_length": 500
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Daftar industri",
+                    "max_items": 20,
+                    "fields": {
+                        "slug": {
+                            "type": "text",
+                            "label": "Slug",
+                            "default": "",
+                            "max_length": 80,
+                            "required": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Nama industri",
+                            "default": "",
+                            "max_length": 120,
+                            "required": true
+                        },
+                        "icon": {
+                            "type": "select",
+                            "label": "Ikon",
+                            "default": "building",
+                            "options": {
+                                "factory": "Manufaktur",
+                                "truck": "Perdagangan & distribusi",
+                                "users": "Jasa profesional",
+                                "cpu": "Teknologi",
+                                "building": "Konstruksi",
+                                "layers": "Sektor lainnya",
+                                "briefcase": "Bisnis"
+                            }
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Deskripsi",
+                            "default": "",
+                            "rows": 3,
+                            "max_length": 600
+                        },
+                        "related_services": {
+                            "type": "text",
+                            "label": "Layanan terkait (slug dipisahkan koma)",
+                            "default": "",
+                            "max_length": 240
+                        }
+                    },
+                    "default": [
+                        {
+                            "slug": "manufacturing",
+                            "title": "Manufacturing",
+                            "icon": "factory",
+                            "description": "Pertimbangan perpajakan untuk aktivitas produksi, persediaan, dan aset tetap.",
+                            "related_services": "tax-compliance, tax-review"
+                        },
+                        {
+                            "slug": "trading-distribution",
+                            "title": "Trading & Distribution",
+                            "icon": "truck",
+                            "description": "Dukungan kepatuhan dan pertimbangan perpajakan untuk rantai pasok dan transaksi perdagangan.",
+                            "related_services": "tax-compliance, tax-advisory"
+                        },
+                        {
+                            "slug": "professional-services",
+                            "title": "Professional Services",
+                            "icon": "users",
+                            "description": "Analisis kewajiban pajak atas layanan, kontrak, dan potongan pajak terkait.",
+                            "related_services": "tax-advisory, tax-compliance"
+                        },
+                        {
+                            "slug": "technology",
+                            "title": "Technology",
+                            "icon": "cpu",
+                            "description": "Pertimbangan pajak untuk model bisnis digital, lisensi, dan transaksi lintas yurisdiksi.",
+                            "related_services": "tax-advisory, tax-planning"
+                        },
+                        {
+                            "slug": "construction",
+                            "title": "Construction",
+                            "icon": "building",
+                            "description": "Pertimbangan perpajakan atas proyek, kontrak kerja, dan kewajiban terkait.",
+                            "related_services": "tax-compliance, tax-review"
+                        },
+                        {
+                            "slug": "other-sectors",
+                            "title": "Other Business Sectors",
+                            "icon": "layers",
+                            "description": "Pendekatan yang disesuaikan dengan karakteristik industri dan kebutuhan spesifik.",
+                            "related_services": "business-advisory, tax-advisory"
+                        }
+                    ]
+                }
+            }
+        },
+        "why": {
+            "label": "Mengapa Narayana",
+            "fields": {
+                "label_text": {
+                    "type": "text",
+                    "label": "Label kecil",
+                    "default": "Why Narayana",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Why Businesses Choose Narayana Consulting",
+                    "max_length": 160
+                },
+                "intro": {
+                    "type": "textarea",
+                    "label": "Pengantar",
+                    "default": "Pendekatan kerja yang menekankan pemahaman konteks bisnis, kejelasan, dan akurasi profesional.",
+                    "rows": 2,
+                    "max_length": 400
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Nilai perusahaan",
+                    "max_items": 8,
+                    "fields": {
+                        "icon": {
+                            "type": "select",
+                            "label": "Ikon",
+                            "default": "shield",
+                            "options": {
+                                "shield": "Shield",
+                                "compass": "Compass",
+                                "users": "Users",
+                                "award": "Award",
+                                "target": "Target",
+                                "layers": "Layers"
+                            }
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Judul",
+                            "default": "",
+                            "max_length": 120,
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Deskripsi",
+                            "default": "",
+                            "rows": 3,
+                            "max_length": 400
+                        }
+                    },
+                    "default": [
+                        {
+                            "icon": "shield",
+                            "title": "Professional Expertise",
+                            "description": "Pendekatan profesional dalam menangani permasalahan perpajakan dan advisory bisnis."
+                        },
+                        {
+                            "icon": "compass",
+                            "title": "Strategic Perspective",
+                            "description": "Memahami kebutuhan bisnis melampaui sekadar kepatuhan perpajakan."
+                        },
+                        {
+                            "icon": "users",
+                            "title": "Client-Oriented Approach",
+                            "description": "Solusi yang disesuaikan dengan kebutuhan dan kondisi setiap klien."
+                        },
+                        {
+                            "icon": "award",
+                            "title": "Commitment to Excellence",
+                            "description": "Menjaga profesionalisme, akurasi, dan kualitas layanan."
+                        }
+                    ]
+                }
+            }
+        },
+        "approach": {
+            "label": "Pendekatan Kerja",
+            "fields": {
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "A Structured Approach to Better Tax Decisions",
+                    "max_length": 160
+                },
+                "intro": {
+                    "type": "textarea",
+                    "label": "Pengantar",
+                    "default": "Proses kerja yang terstruktur untuk memahami kebutuhan, menilai pertimbangan, dan mendukung keputusan bisnis.",
+                    "rows": 2,
+                    "max_length": 400
+                },
+                "steps": {
+                    "type": "repeater",
+                    "label": "Tahapan",
+                    "max_items": 8,
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Judul tahap",
+                            "default": "",
+                            "max_length": 80,
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Deskripsi",
+                            "default": "",
+                            "rows": 3,
+                            "max_length": 400
+                        }
+                    },
+                    "default": [
+                        {
+                            "title": "Understand",
+                            "description": "Memahami bisnis klien dan kebutuhan perpajakannya."
+                        },
+                        {
+                            "title": "Analyze",
+                            "description": "Menelaah informasi yang relevan dan mengidentifikasi pertimbangan yang perlu diperhatikan."
+                        },
+                        {
+                            "title": "Strategize",
+                            "description": "Menyusun pendekatan profesional yang sesuai dengan kebutuhan."
+                        },
+                        {
+                            "title": "Support",
+                            "description": "Memberikan pendampingan berdasarkan lingkup penugasan yang disepakati."
+                        }
+                    ]
+                }
+            }
+        },
+        "about": {
+            "label": "Halaman Tentang Kami",
+            "fields": {
+                "hero_kicker": {
+                    "type": "text",
+                    "label": "Kicker hero",
+                    "default": "Tentang Kami",
+                    "max_length": 60
+                },
+                "hero_title": {
+                    "type": "text",
+                    "label": "Judul hero",
+                    "default": "Mitra konsultasi pajak untuk pertumbuhan bisnis yang berkelanjutan",
+                    "max_length": 200
+                },
+                "hero_description": {
+                    "type": "textarea",
+                    "label": "Deskripsi hero",
+                    "default": "Narayana Consulting berdiri pada tahun 2022 untuk membantu perusahaan dan pelaku usaha mengelola kewajiban perpajakan secara tepat, strategis, dan sesuai peraturan yang berlaku.",
+                    "rows": 3,
+                    "max_length": 600
+                },
+                "overview_kicker": {
+                    "type": "text",
+                    "label": "Kicker overview",
+                    "default": "Company Overview",
+                    "max_length": 60
+                },
+                "overview_title": {
+                    "type": "text",
+                    "label": "Judul overview",
+                    "default": "Kejelasan dalam setiap pertimbangan perpajakan",
+                    "max_length": 180
+                },
+                "overview_body": {
+                    "type": "textarea",
+                    "label": "Isi overview",
+                    "default": "Narayana Consulting hadir sebagai mitra profesional yang membantu perusahaan memahami kewajiban perpajakan dan mengambil keputusan bisnis secara terukur. Pendekatan kami menekankan pemahaman konteks bisnis, komunikasi yang jelas, dan kepatuhan terhadap regulasi.",
+                    "rows": 5,
+                    "max_length": 1500
+                },
+                "overview_image": {
+                    "type": "image",
+                    "label": "Gambar overview",
+                    "default": ""
+                },
+                "background_title": {
+                    "type": "text",
+                    "label": "Judul latar belakang",
+                    "default": "Berdiri sejak 2022",
+                    "max_length": 160
+                },
+                "background_body": {
+                    "type": "textarea",
+                    "label": "Latar belakang",
+                    "default": "Narayana Consulting didirikan pada tahun 2022 sebagai perusahaan konsultan pajak yang berfokus pada kebutuhan bisnis dan perusahaan. Setiap penugasan dimulai dari pemahaman kebutuhan, identifikasi pertimbangan, dan penyusunan langkah kerja yang transparan.",
+                    "rows": 4,
+                    "max_length": 1200
+                },
+                "vision": {
+                    "type": "textarea",
+                    "label": "Visi",
+                    "default": "Menjadi mitra konsultasi pajak yang dipercaya dalam mendukung keputusan bisnis yang bertanggung jawab dan selaras dengan regulasi.",
+                    "rows": 3,
+                    "max_length": 600
+                },
+                "mission": {
+                    "type": "textarea",
+                    "label": "Misi (satu poin per baris)",
+                    "default": "Memberikan pendekatan konsultasi yang profesional dan terstruktur.\nMenjaga kejelasan komunikasi dan akurasi dalam setiap penugasan.\nMendukung kepatuhan perpajakan yang berkelanjutan.\nMembangun hubungan kerja jangka panjang yang berbasis kepercayaan.",
+                    "rows": 4,
+                    "max_length": 800
+                },
+                "values": {
+                    "type": "repeater",
+                    "label": "Nilai perusahaan",
+                    "max_items": 8,
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Nilai",
+                            "default": "",
+                            "max_length": 80,
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Deskripsi",
+                            "default": "",
+                            "rows": 2,
+                            "max_length": 300
+                        }
+                    },
+                    "default": [
+                        {
+                            "title": "Integritas",
+                            "description": "Menjunjung kejujuran dan tanggung jawab profesional dalam setiap penugasan."
+                        },
+                        {
+                            "title": "Profesionalisme",
+                            "description": "Bekerja dengan standar kualitas, akurasi, dan etika yang konsisten."
+                        },
+                        {
+                            "title": "Kejelasan",
+                            "description": "Menyampaikan pertimbangan dan rekomendasi dengan bahasa yang mudah dipahami."
+                        },
+                        {
+                            "title": "Kolaborasi",
+                            "description": "Bekerja bersama tim klien dengan komunikasi yang terbuka dan terarah."
+                        }
+                    ]
+                }
+            }
+        },
+        "insights": {
+            "label": "Insights",
+            "fields": {
+                "index_title": {
+                    "type": "text",
+                    "label": "Judul halaman",
+                    "default": "Insights",
+                    "max_length": 120
+                },
+                "index_intro": {
+                    "type": "textarea",
+                    "label": "Pengantar halaman",
+                    "default": "Perspektif dan catatan praktis mengenai isu perpajakan dan keputusan bisnis.",
+                    "rows": 2,
+                    "max_length": 400
+                },
+                "search_placeholder": {
+                    "type": "text",
+                    "label": "Placeholder pencarian",
+                    "default": "Cari artikel",
+                    "max_length": 80
+                },
+                "all_categories_label": {
+                    "type": "text",
+                    "label": "Label semua kategori",
+                    "default": "Semua Kategori",
+                    "max_length": 60
+                }
+            }
+        },
+        "faq": {
+            "label": "FAQ",
+            "fields": {
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Pertanyaan yang Sering Diajukan",
+                    "max_length": 160
+                },
+                "intro": {
+                    "type": "textarea",
+                    "label": "Pengantar",
+                    "default": "Beberapa pertanyaan umum mengenai pendekatan dan lingkup layanan konsultasi kami.",
+                    "rows": 2,
+                    "max_length": 400
+                },
+                "items": {
+                    "type": "repeater",
+                    "label": "Daftar pertanyaan",
+                    "max_items": 20,
+                    "fields": {
+                        "question": {
+                            "type": "text",
+                            "label": "Pertanyaan",
+                            "default": "",
+                            "max_length": 200,
+                            "required": true
+                        },
+                        "answer": {
+                            "type": "textarea",
+                            "label": "Jawaban",
+                            "default": "",
+                            "rows": 3,
+                            "max_length": 1000
+                        }
+                    },
+                    "default": [
+                        {
+                            "question": "Bagaimana proses awal konsultasi di Narayana Consulting?",
+                            "answer": "Proses dimulai dengan diskusi untuk memahami konteks bisnis dan kebutuhan perpajakan Anda. Berdasarkan diskusi tersebut, kami menyusun pemahaman awal dan lingkup pendampingan yang relevan."
+                        },
+                        {
+                            "question": "Apakah lingkup layanan dapat disesuaikan?",
+                            "answer": "Ya. Lingkup layanan disusun berdasarkan kebutuhan dan kondisi masing-masing klien, termasuk prioritas dan batas penugasan yang disepakati."
+                        },
+                        {
+                            "question": "Bagaimana kerahasiaan informasi klien dijaga?",
+                            "answer": "Informasi yang disampaikan klien diperlakukan secara profesional dan hanya digunakan sesuai kebutuhan penugasan."
+                        },
+                        {
+                            "question": "Apakah Narayana Consulting dapat mendampingi perusahaan lintas sektor?",
+                            "answer": "Kami mendampingi perusahaan dari berbagai sektor dengan mempertimbangkan karakteristik operasional dan risiko perpajakan masing-masing."
+                        }
+                    ]
+                }
+            }
+        },
+        "contact": {
+            "label": "Kontak",
+            "description": "Informasi kontak resmi. Kosongkan jika data belum tersedia; website akan menampilkan placeholder yang jelas.",
+            "fields": {
+                "hero_kicker": {
+                    "type": "text",
+                    "label": "Kicker hero",
+                    "default": "Hubungi Kami",
+                    "max_length": 60
+                },
+                "hero_title": {
+                    "type": "text",
+                    "label": "Judul hero",
+                    "default": "Mari berdiskusi tentang kebutuhan perpajakan bisnis Anda",
+                    "max_length": 200
+                },
+                "hero_description": {
+                    "type": "textarea",
+                    "label": "Deskripsi hero",
+                    "default": "Sampaikan konteks bisnis dan pertanyaan Anda. Tim kami akan menindaklanjuti sesuai lingkup kebutuhan.",
+                    "rows": 3,
+                    "max_length": 500
+                },
+                "address": {
+                    "type": "textarea",
+                    "label": "Alamat kantor",
+                    "default": "",
+                    "rows": 3,
+                    "max_length": 500
+                },
+                "email": {
+                    "type": "email",
+                    "label": "Email resmi (juga penerima formulir)",
+                    "default": ""
+                },
+                "phone": {
+                    "type": "text",
+                    "label": "Nomor telepon",
+                    "default": "",
+                    "max_length": 60
+                },
+                "hours": {
+                    "type": "text",
+                    "label": "Jam operasional",
+                    "default": "",
+                    "max_length": 120
+                },
+                "map_embed_url": {
+                    "type": "url",
+                    "label": "URL embed peta",
+                    "default": ""
+                },
+                "form_title": {
+                    "type": "text",
+                    "label": "Judul formulir",
+                    "default": "Kirim Pertanyaan",
+                    "max_length": 120
+                },
+                "form_intro": {
+                    "type": "textarea",
+                    "label": "Pengantar formulir",
+                    "default": "Isi formulir berikut dengan informasi yang lengkap agar kami dapat memahami kebutuhan Anda.",
+                    "rows": 2,
+                    "max_length": 400
+                }
+            }
+        },
+        "footer": {
+            "label": "Footer",
+            "fields": {
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi perusahaan",
+                    "default": "Narayana Consulting adalah perusahaan konsultan pajak yang menyediakan layanan konsultasi dan pendampingan perpajakan untuk kebutuhan bisnis dan perusahaan.",
+                    "rows": 3,
+                    "max_length": 500
+                },
+                "copyright": {
+                    "type": "text",
+                    "label": "Teks hak cipta",
+                    "default": "Narayana Consulting. Seluruh hak dilindungi.",
+                    "max_length": 200
+                },
+                "privacy_url": {
+                    "type": "url",
+                    "label": "URL Privacy Policy",
+                    "default": "/privacy-policy"
+                },
+                "terms_url": {
+                    "type": "url",
+                    "label": "URL Terms & Conditions",
+                    "default": "/terms-conditions"
+                },
+                "social_links": {
+                    "type": "repeater",
+                    "label": "Social media links",
+                    "max_items": 8,
+                    "fields": {
+                        "label": {
+                            "type": "text",
+                            "label": "Label",
+                            "default": "",
+                            "max_length": 60,
+                            "required": true
+                        },
+                        "url": {
+                            "type": "url",
+                            "label": "URL",
+                            "default": "",
+                            "max_length": 2048,
+                            "required": true
+                        },
+                        "icon": {
+                            "type": "select",
+                            "label": "Ikon",
+                            "default": "link",
+                            "options": {
+                                "link": "Link",
+                                "linkedin": "LinkedIn",
+                                "instagram": "Instagram",
+                                "facebook": "Facebook",
+                                "x": "X",
+                                "youtube": "YouTube"
+                            }
+                        }
+                    },
+                    "default": []
+                }
+            }
+        },
+        "cta": {
+            "label": "Call to Action",
+            "fields": {
+                "kicker": {
+                    "type": "text",
+                    "label": "Kicker",
+                    "default": "Mulai Diskusi",
+                    "max_length": 60
+                },
+                "title": {
+                    "type": "text",
+                    "label": "Judul",
+                    "default": "Let's Navigate Tax Matters with Confidence.",
+                    "max_length": 200
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Deskripsi",
+                    "default": "Connect with Narayana Consulting to discuss your business and taxation needs.",
+                    "rows": 2,
+                    "max_length": 400
+                },
+                "button_label": {
+                    "type": "text",
+                    "label": "Label tombol",
+                    "default": "Talk to Our Team",
+                    "max_length": 60
+                },
+                "button_url": {
+                    "type": "url",
+                    "label": "URL tombol",
+                    "default": "/contact"
+                }
+            }
+        }
+    }
+}
